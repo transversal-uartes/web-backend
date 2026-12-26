@@ -39,6 +39,16 @@ API REST en **Express 5** ejecutada con **Bun.js** (`/usr/local/bin/bun`, v1.4+)
 
 ## Despliegue en Ubuntu Server (`dttcpe-server`) con `systemd`
 
+### Opción rápida (script interactivo recomendado)
+
+Ejecuta el asistente de terminal incluido, que instala Bun.js si falta, configura `.env`, instala dependencias y crea/reinicia `backend-bun.service`:
+
+```bash
+sudo bash deploy/setup.sh
+```
+
+### Opción manual
+
 1. Clona el repositorio en `/opt/servidor/backend`, ejecuta `bun install` y crea `/opt/servidor/backend/.env`.
 2. Copia la plantilla [`deploy/backend-bun.service.example`](deploy/backend-bun.service.example):
    ```bash

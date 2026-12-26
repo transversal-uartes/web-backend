@@ -1,0 +1,12 @@
+# Archivos excluidos del despliegue en Vercel
+.git
+.env
+.env.*
+credentials.json
+deploy
+README.md
+LICENSE
+*.log
+*.bak
+*.service
+*.service.example

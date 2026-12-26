@@ -29,7 +29,9 @@ const SPREADSHEET_ID = process.env.SPREADSHEET_ID;
 
 if (!SPREADSHEET_ID) {
     console.error("⚠️ ERROR CRÍTICO: No se ha definido la variable de entorno SPREADSHEET_ID.");
-    process.exit(1);
+    if (!process.env.VERCEL) {
+        process.exit(1);
+    }
 }
 
 let auth;
@@ -353,6 +355,10 @@ app.post('/api/kiosk', async (req, res) => {
     }
 });
 
-const PORT = process.env.PORT || 8100;
-const IP = process.env.IP || '0.0.0.0';
-app.listen(PORT, IP, () => { console.log(`Backend Kiosco corriendo en http://${IP}:${PORT}`); });
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 8100;
+    const IP = process.env.IP || '0.0.0.0';
+    app.listen(PORT, IP, () => { console.log(`Backend Kiosco corriendo en http://${IP}:${PORT}`); });
+}
+
+module.exports = app;

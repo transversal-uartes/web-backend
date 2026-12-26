@@ -69,3 +69,32 @@ sudo bash deploy/setup.sh
 
 - `POST /api/kiosk`: validación de técnicos, verificación/registro de usuarios, entradas, salidas normales y retroactivas, eventos y control de préstamos físicos del kiosco.
 - *(El `Caddyfile` del frontend en FrankenPHP enruta `/api/*` desde `:8000` hacia `127.0.0.1:8100`).*
+
+---
+
+## Despliegue alternativo en Vercel (Opcional)
+
+Este repositorio incluye [`vercel.json`](vercel.json) (runtime **Bun 1.x** + **Fluid Compute**) y exporta la instancia de Express (`module.exports = app`) en `server.js`, de modo que funciona tanto en `dttcpe-server` como en Vercel sin cambios de código.
+
+### Pasos para desplegar en Vercel
+
+1. **Importar el repositorio:**
+   - Desde el dashboard de [Vercel](https://vercel.com) → **Add New → Project** → importa `transversal-uartes/web-backend`, o desde CLI:
+     ```bash
+     npm i -g vercel
+     vercel link
+     ```
+2. **Configurar las Variables de Entorno** (*Project Settings → Environment Variables* o `vercel env add`):
+   - `SPREADSHEET_ID` *(obligatoria)*
+   - `SPREADSHEET_INVENTARIO_ID`
+   - `SPREADSHEET_PLANTILLAS_ID`
+   - `GOOGLE_CREDENTIALS` *(JSON completo de la cuenta de servicio en una sola línea; en Vercel **no** se usa `credentials.json` local)*
+3. **Desplegar:**
+   - Con Git conectado, cada `git push` a `main` despliega automáticamente; o manualmente con:
+     ```bash
+     vercel --prod
+     ```
+4. **Conectar con el Frontend:**
+   - Copia la URL pública asignada al backend (ej. `https://transversal-backend.vercel.app`) y úsala como `BACKEND_URL` en las variables de entorno del proyecto **frontend** en Vercel.
+
+> **Nota:** Si deseas asegurar que Vercel use el instalador de Bun durante el build, genera y versiona `bun.lock` ejecutando `bun install`. En Vercel no es necesario definir `PORT` ni `IP`.

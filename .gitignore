@@ -148,3 +148,6 @@ credentials.json
 # Unidades systemd reales del servidor (mantener *.service.example)
 *.service
 !*.service.example
+
+# Vercel local CLI state
+.vercel

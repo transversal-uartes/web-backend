@@ -1,0 +1,61 @@
+# Web Backend — Dpto. Transversal (UArtes)
+
+API REST en **Express 5** ejecutada con **Bun.js** (`/usr/local/bin/bun`, v1.4+), conectada a **Google Sheets API v4** mediante cuenta de servicio para dar soporte a los módulos del Departamento Transversal de la Universidad de las Artes.
+
+## Requisitos
+
+- **Bun.js** instalado (`bun --version`).
+- Cuenta de servicio de Google Cloud con permisos de **Editor** sobre los Google Spreadsheets del departamento.
+
+## Instalación y configuración
+
+1. Instala las dependencias:
+   ```bash
+   bun install
+   ```
+2. Crea el archivo `.env` a partir de la plantilla [`.env.example`](.env.example):
+   ```bash
+   cp .env.example .env
+   ```
+3. Configura en `.env`:
+   - `SPREADSHEET_ID`: ID del spreadsheet principal de registros/kiosco.
+   - `SPREADSHEET_INVENTARIO_ID`: ID del spreadsheet de inventario y préstamos.
+   - `SPREADSHEET_PLANTILLAS_ID`: ID del spreadsheet de plantillas y formatos de actas.
+   - `GOOGLE_CREDENTIALS`: JSON completo de la cuenta de servicio en una sola línea *(alternativamente, puedes omitir esta variable y guardar `credentials.json` en la raíz del proyecto; está ignorado por Git)*.
+   - `PORT` (opcional, por defecto `8100`) e `IP` (opcional, por defecto `0.0.0.0`).
+
+> Bun carga automáticamente el archivo `.env` del directorio de trabajo sin necesidad de `dotenv`.
+
+## Ejecución local
+
+- **Desarrollo (auto-recarga):**
+  ```bash
+  bun run dev
+  ```
+- **Producción:**
+  ```bash
+  bun run start
+  ```
+
+## Despliegue en Ubuntu Server (`dttcpe-server`) con `systemd`
+
+1. Clona el repositorio en `/opt/servidor/backend`, ejecuta `bun install` y crea `/opt/servidor/backend/.env`.
+2. Copia la plantilla [`deploy/backend-bun.service.example`](deploy/backend-bun.service.example):
+   ```bash
+   sudo cp /opt/servidor/backend/deploy/backend-bun.service.example /etc/systemd/system/backend-bun.service
+   ```
+3. Habilita e inicia el servicio:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now backend-bun.service
+   sudo systemctl status backend-bun.service
+   ```
+4. Ver logs en vivo:
+   ```bash
+   journalctl -u backend-bun.service -f
+   ```
+
+## Endpoints
+
+- `POST /api/kiosk`: validación de técnicos, verificación/registro de usuarios, entradas, salidas normales y retroactivas, eventos y control de préstamos físicos del kiosco.
+- *(El `Caddyfile` del frontend en FrankenPHP enruta `/api/*` desde `:8000` hacia `127.0.0.1:8100`).*

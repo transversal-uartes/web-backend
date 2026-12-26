@@ -1,14 +1,21 @@
 {
-  "name": "api",
+  "name": "transversal-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Backend API (Bun.js + Express) para los sistemas del Dpto. Transversal - UArtes",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "bun run server.js",
+    "dev": "bun --watch run server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "uartes",
+    "transversal",
+    "bun",
+    "express",
+    "google-sheets"
+  ],
+  "author": "Dpto. Transversal - UArtes",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",

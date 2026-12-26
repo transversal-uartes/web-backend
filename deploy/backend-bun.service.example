@@ -1,0 +1,35 @@
+# ==============================================================================
+# Plantilla de servicio systemd - Backend Dpto. Transversal (Bun.js)
+# Unidad real en dttcpe-server: /etc/systemd/system/backend-bun.service
+# ==============================================================================
+# Instalación / actualización en Ubuntu Server 24.04:
+#   1. Instala dependencias con `bun install` dentro de /opt/servidor/backend.
+#   2. Crea /opt/servidor/backend/.env a partir de .env.example (o coloca credentials.json).
+#   3. Copia este archivo a /etc/systemd/system/backend-bun.service
+#   4. Ejecuta:
+#        sudo systemctl daemon-reload
+#        sudo systemctl enable --now backend-bun.service
+#        sudo systemctl status backend-bun.service
+# ==============================================================================
+
+[Unit]
+Description=Backend de API en Bun.js - Dpto. Transversal UArtes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mediacolab
+Group=mediacolab
+WorkingDirectory=/opt/servidor/backend
+
+# Bun carga .env automáticamente desde WorkingDirectory
+ExecStart=/usr/local/bin/bun run server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=TZ=America/Guayaquil
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -144,3 +144,7 @@ vite.config.ts.timestamp-*
 
 # Project files
 credentials.json
+
+# Unidades systemd reales del servidor (mantener *.service.example)
+*.service
+!*.service.example
